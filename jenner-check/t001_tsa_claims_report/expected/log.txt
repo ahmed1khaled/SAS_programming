@@ -1,0 +1,242 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* write the small sample CSV that the script imports (sample rows, same columns as the TSA claims file) */
+5          filename tsacsv "./input/TSAClaims2002_2017.csv";
+NOTE: Fileref TSACSV assigned to ./input/TSAClaims2002_2017.csv.
+6          data _null_;
+7            file tsacsv;
+8            put 'Claim_Number,Date_Received,Incident_Date,Airport_Code,Airport_Name,Airline_Name,Claim_Type,Claim_Site,Item,Claim_Amount,Status,Close_Amount,Disposition,StateName,State,County,City';
+9            put '2002050000001,2002-01-15,2002-01-02,LAX,Los Angeles International Airport,Delta,Passenger Property Loss,Checked Baggage,Jewelry,100.00,Approved,100.00,Approve in Full,california,ca,Los Angeles,Los Angeles';
+10           put '2003040000002,2003-03-10,2003-02-20,JFK,John F Kennedy International,United,Property Damage,Checked Baggage,Luggage,250.50,Settled,120.25,Settle,NEW YORK,ny,Queens,Jamaica';
+11           put '2004060000003,2004-06-01,2004-05-15,ORD,Chicago OHare International,American,-,Checked Baggage,Camera,300.00,Denied,0.00,Deny,illinois,il,Cook,Chicago';
+12           put '2005070000004,2005-07-20,2005-07-01,ATL,Hartsfield-Jackson Atlanta,Delta,Passenger Property Loss,-,Laptop,900.00,Approved,900.00,Approve in Full,georgia,ga,Fulton,Atlanta';
+13           put '2006080000005,2006-08-11,2006-07-30,DFW,Dallas Fort Worth,American,Property Damage,Checked Baggage,Suitcase,80.00,Settled,40.00,-,texas,tx,Dallas,Dallas';
+14           put '2007090000006,2007-09-09,2007-08-25,SEA,Seattle Tacoma,Alaska,Passenger Property Loss,Checkpoint,Phone,400.00,Approved,400.00,Approve in Full,washington,wa,King,Seattle';
+15           put '2008100000007,2008-10-12,2008-10-20,DEN,Denver International,United,Property Damage,Checked Baggage,Guitar,500.00,Denied,0.00,Deny,colorado,co,Denver,Denver';
+16           put '2009110000008,2009-11-03,2009-10-10,MIA,Miami International,American,Passenger Property Loss,Checked Baggage,Watch,650.00,Settled,325.00,Settle,florida,fl,Dade,Miami';
+17           put '2010120000009,2010-12-14,2010-12-01,BOS,Logan International,JetBlue,Property Damage,Checkpoint,Tablet,350.00,Approved,350.00,Approve in Full,massachusetts,ma,Suffolk,Boston';
+18           put '2011010000010,2011-01-25,2010-12-28,SFO,San Francisco International,United,Passenger Property Loss,Checked Baggage,Clothing,120.00,Settled,60.00,Settle,california,ca,San Francisco,San Francisco';
+19           put '2012020000011,2012-02-17,2012-02-01,LAX,Los Angeles International Airport,Delta,Property Damage,Checked Baggage,Bag,95.00,Approved,95.00,Approve in Full,california,ca,Los Angeles,Los Angeles';
+20           put '2013030000012,2013-03-19,2013-03-02,PHX,Phoenix Sky Harbor,Southwest,Passenger Property Loss,-,Perfume,60.00,Denied,0.00,Deny,arizona,az,Maricopa,Phoenix';
+21           put '2014040000013,2014-04-22,2014-04-01,JFK,John F Kennedy International,Delta,Property Damage,Checked Baggage,Stroller,200.00,Settled,100.00,Settle,new york,ny,Queens,Jamaica';
+22           put '2015050000014,2015-05-05,2015-04-18,ORD,Chicago OHare International,United,Passenger Property Loss,Checkpoint,Ring,1200.00,Approved,1200.00,Approve in Full,illinois,il,Cook,Chicago';
+23           put '2016060000015,2016-06-16,2016-06-01,SEA,Seattle Tacoma,Alaska,Property Damage,Checked Baggage,Skis,450.00,Settled,225.00,Settle,washington,wa,King,Seattle';
+24           put '2017070000016,2017-07-07,2017-06-20,DEN,Denver International,Southwest,Passenger Property Loss,Checked Baggage,Shoes,70.00,Denied,0.00,Deny,colorado,co,Denver,Denver';
+25           put '2017070000016,2017-07-07,2017-06-20,DEN,Denver International,Southwest,Passenger Property Loss,Checked Baggage,Shoes,70.00,Denied,0.00,Deny,colorado,co,Denver,Denver';
+26         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref tsacsv (/tmp/work/r_2f0dc387c91d45509e37b04766455e77/input/TSAClaims2002_2017.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27
+28         libname tsa "./work";
+NOTE: Library TSA assigned path=./work.
+29         options validvarname=v7;
+NOTE: Option VALIDVARNAME changed to V7.
+30
+31         ods pdf file="./results1.pdf" startpage=no style=journal
+32         	pdftoc=1;
+33
+34         proc import datafile="./input/TSAClaims2002_2017.csv"
+35         		dbms=csv out=tsa.ClaimsImport replace;
+36         	guessingrows=max;
+37         run;
+NOTE: PROC IMPORT datafile=./input/TSAClaims2002_2017.csv out=TSA.CLAIMSIMPORT
+
+17 rows created in TSA.CLAIMSIMPORT from ./input/TSAClaims2002_2017.csv.
+NOTE: TSA.CLAIMSIMPORT data set was successfully created.
+38
+39         data dat;
+40         	set tsa.ClaimsImport;
+41
+42         	if Claim_Type in ('-', "") then
+43         		Claim_Type="Unknown";
+44
+45         	if Claim_Site in ('-', "") then
+46         		Claim_Site="Unknown";
+47
+48         	if Disposition in ('-', "") then
+49         		Disposition="Unknown";
+50         	*if Airport_Code in ('-',"") then
+51         		Airport_Code=mod(Airport_Code);
+52         	*if Airport_Name in ('-',"") then
+53         		Airport_Name=mod(Airport_Name);
+54         	*if StateName in ('-',"") then
+55         		StateName=mod(StateName);
+56         	StateName=propcase(StateName);
+57         	State=upcase(State);
+58
+59         	if (Incident_Date=. or Date_Received=. or year(Incident_Date)<2002 or
+60         		year(Incident_Date)>2017 or year(Date_Received)<2002 or
+61         		year(Date_Received)>2017 or Incident_Date > Date_Received) then
+62         			Date_issues="Need_review";
+63         	format Date_Received date9. Incident_Date date9. Close_Amount Dollar20.2;
+64         	drop County City run;
+65         	title "data after preparing";
+66
+67         proc print data=dat (obs=10);
+NOTE: DATA WORK.DAT
+
+WARNING: The variable run in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 17 observations read from the data set TSA.CLAIMSIMPORT.
+NOTE: The data set WORK.DAT has 17 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+68         run;
+NOTE: PROC PRINT data=WORK.DAT
+
+
+NOTE: There were 10 observations read from the data set WORK.DAT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+69
+70         proc sort data=dat out=claims_clear nodupkey dupout=claims_not_clear;
+71         	by _all_;
+72         run;
+NOTE: PROC SORT data=WORK.DAT
+
+NOTE: There were 17 observations read from the data set WORK.DAT.
+NOTE: 1 duplicate observations were output to DUPOUT dataset.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set WORK.CLAIMS_CLEAR has 16 observations and 16 variables.
+NOTE: PROC SORT statement used.
+73
+74         proc sort data=claims_clear;
+75         	by Incident_Date;
+76         run;
+NOTE: PROC SORT data=WORK.CLAIMS_CLEAR
+
+NOTE: There were 16 observations read from the data set WORK.CLAIMS_CLEAR.
+NOTE: The data set WORK.CLAIMS_CLEAR has 16 observations and 16 variables.
+NOTE: PROC SORT statement used.
+77
+78         title "Data sorted by Incident_Date and removed duplicated";
+79
+80         proc print data=claims_clear (obs=40);
+81         run;
+NOTE: PROC PRINT data=WORK.CLAIMS_CLEAR
+
+
+NOTE: There were 16 observations read from the data set WORK.CLAIMS_CLEAR.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+82
+83         title " Date Issues in the Data";
+84
+85         proc freq data=claims_clear;
+86         	table Date_Issues / nocum nopercent;
+87         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+88
+89         title "freq table by Incident_Date  ";
+90
+91         proc freq data=claims_clear;
+92         	table Incident_Date / nocum nopercent;
+93         	format Incident_Date monname.;
+94         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+95
+96         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+97         title "visulize Claims by Year";
+98
+99         proc freq data=claims_clear;
+100        	table Incident_Date / nocum nopercent plots=freqplot;
+101        	format Incident_Date year4.;
+102        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+103
+104        title;
+105        title "freq table by Date_Received  ";
+106
+107        proc freq data=claims_clear;
+108        	table Date_Received / nocum nopercent;
+109        	format Date_Received monname.;
+110        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+111
+112        proc freq data=claims_clear;
+113        	table Date_Received / nocum nopercent plots=freqplot;
+114        	format Date_Received year4.;
+115        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+116
+117
+118        title "freq table by Claim_Type ";
+119
+120        proc freq data=claims_clear;
+121        	table Claim_Type / nocum nopercent;
+122        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+123
+124        title "freq table by Claim_Site ";
+125
+126        proc freq data=claims_clear;
+127        	table Claim_Site / nocum nopercent;
+128        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+129
+130        title "freq table by Disposition ";
+131
+132        proc freq data=claims_clear;
+133        	table Disposition / nocum nopercent;
+134        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+135
+136
+137        title "mean table by Close_Amount";
+138
+139        proc means data=claims_clear mean min max sum;
+140        	var Close_Amount;
+141        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+142
+143        title "freq table by Airport_Name";
+144        proc freq data=claims_clear;
+145        	table Airport_Name / nocum nopercent;
+146        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+147        title;
+148        title "freq table by Claim_Type";
+149        proc freq data=claims_clear;
+150        	table Claim_Type / nocum nopercent;
+151        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+152        title;
+153        title "freq table by Claim_Site";
+154        proc freq data=claims_clear;
+155        	table Claim_Site / nocum nopercent;
+156        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+157        title;
+158
+159        proc contents data=claims_clear;
+160        run;
+NOTE: PROC CONTENTS data=WORK.CLAIMS_CLEAR
+
+161        ods pdf close;
+NOTE: ODS PDF: rendering images at 150 DPI.
+NOTE: ODS PDF: wrote report to /tmp/work/r_2f0dc387c91d45509e37b04766455e77/results1.pdf.
+NOTE: ODS plot written: ./ods_output/freq_incident_date.svg
+NOTE: ODS plot written: ./ods_output/freq_date_received.svg

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_tsa_claims_report",
+  "source_file": "Program 2(task) (1).sas",
+  "source_blob_sha": "4aae8aa903000aca20a279735b1c6d611c8dbf72",
+  "source_commit": "16f0e35c6169c867cc30d7828a6cd9dd00a0384d",
+  "notes": "TSA claims cleaning and PROC FREQ/MEANS/CONTENTS report; libname, CSV and PDF paths redirected to relative paths and a 16-row sample CSV (same columns as TSAClaims2002_2017.csv) written by autoexec.sas; analysis steps unchanged."
+}
