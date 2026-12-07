@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-07T06:01:30.049162Z",
+  "_captured_run_id": "r_2f0dc387c91d45509e37b04766455e77",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: PROC FREQ",
+    "NOTE: PROC MEANS statement used.",
+    "NOTE: PROC CONTENTS data=WORK.CLAIMS_CLEAR"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "The variable run in the DROP, KEEP, or RENAME list has never been referenced."
+    ]
+  }
+}

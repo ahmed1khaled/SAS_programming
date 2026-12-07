@@ -1,0 +1,320 @@
+                                                  data after preparing              06:01 Monday, December 7, 2026     1
+
+               Claim_          Date_    Incident_    Airport_                                         Airline_
+      Obs      Number       Received       Date        Code      Airport_Name                         Name
+
+        1    2.00205E12    15JAN2002    02JAN2002      LAX       Los Angeles International Airport    Delta
+        2    2.00304E12    10MAR2003    20FEB2003      JFK       John F Kennedy International         United
+        3    2.00406E12    01JUN2004    15MAY2004      ORD       Chicago OHare International          American
+        4    2.00507E12    20JUL2005    01JUL2005      ATL       Hartsfield-Jackson Atlanta           Delta
+        5    2.00608E12    11AUG2006    30JUL2006      DFW       Dallas Fort Worth                    American
+        6    2.00709E12    09SEP2007    25AUG2007      SEA       Seattle Tacoma                       Alaska
+        7     2.0081E12    12OCT2008    20OCT2008      DEN       Denver International                 United
+        8    2.00911E12    03NOV2009    10OCT2009      MIA       Miami International                  American
+        9    2.01012E12    14DEC2010    01DEC2010      BOS       Logan International                  JetBlue
+       10    2.01101E12    25JAN2011    28DEC2010      SFO       San Francisco International          United
+
+                                                                       Claim_
+      Obs    Claim_Type                 Claim_Site         Item        Amount    Status              Close_Amount
+
+        1    Passenger Property Loss    Checked Baggage    Jewelry      100.0    Approved                 $100.00
+        2    Property Damage            Checked Baggage    Luggage      250.5    Settled                  $120.25
+        3    Unknown                    Checked Baggage    Camera       300.0    Denied                     $0.00
+        4    Passenger Property Loss    Unknown            Laptop       900.0    Approved                 $900.00
+        5    Property Damage            Checked Baggage    Suitcase      80.0    Settled                   $40.00
+        6    Passenger Property Loss    Checkpoint         Phone        400.0    Approved                 $400.00
+        7    Property Damage            Checked Baggage    Guitar       500.0    Denied                     $0.00
+        8    Passenger Property Loss    Checked Baggage    Watch        650.0    Settled                  $325.00
+        9    Property Damage            Checkpoint         Tablet       350.0    Approved                 $350.00
+       10    Passenger Property Loss    Checked Baggage    Clothing     120.0    Settled                   $60.00
+
+
+      Obs    Disposition        StateName        State    Date_issues
+
+        1    Approve in Full    California        CA
+        2    Settle             New York          NY
+        3    Deny               Illinois          IL
+        4    Approve in Full    Georgia           GA
+        5    Unknown            Texas             TX
+        6    Approve in Full    Washington        WA
+        7    Deny               Colorado          CO      Need_review
+        8    Settle             Florida           FL
+        9    Approve in Full    Massachusetts     MA
+       10    Settle             California        CA
+
+                                  Data sorted by Incident_Date and removed duplicated                                  2
+                                                                                    06:01 Monday, December 7, 2026
+
+               Claim_          Date_    Incident_    Airport_                                         Airline_
+      Obs      Number       Received       Date        Code      Airport_Name                         Name
+
+        1    2.00205E12    15JAN2002    02JAN2002      LAX       Los Angeles International Airport    Delta
+        2    2.00304E12    10MAR2003    20FEB2003      JFK       John F Kennedy International         United
+        3    2.00406E12    01JUN2004    15MAY2004      ORD       Chicago OHare International          American
+        4    2.00507E12    20JUL2005    01JUL2005      ATL       Hartsfield-Jackson Atlanta           Delta
+        5    2.00608E12    11AUG2006    30JUL2006      DFW       Dallas Fort Worth                    American
+        6    2.00709E12    09SEP2007    25AUG2007      SEA       Seattle Tacoma                       Alaska
+        7     2.0081E12    12OCT2008    20OCT2008      DEN       Denver International                 United
+        8    2.00911E12    03NOV2009    10OCT2009      MIA       Miami International                  American
+        9    2.01012E12    14DEC2010    01DEC2010      BOS       Logan International                  JetBlue
+       10    2.01101E12    25JAN2011    28DEC2010      SFO       San Francisco International          United
+       11    2.01202E12    17FEB2012    01FEB2012      LAX       Los Angeles International Airport    Delta
+       12    2.01303E12    19MAR2013    02MAR2013      PHX       Phoenix Sky Harbor                   Southwest
+       13    2.01404E12    22APR2014    01APR2014      JFK       John F Kennedy International         Delta
+       14    2.01505E12    05MAY2015    18APR2015      ORD       Chicago OHare International          United
+       15    2.01606E12    16JUN2016    01JUN2016      SEA       Seattle Tacoma                       Alaska
+       16    2.01707E12    07JUL2017    20JUN2017      DEN       Denver International                 Southwest
+
+                                                                       Claim_
+      Obs    Claim_Type                 Claim_Site         Item        Amount    Status              Close_Amount
+
+        1    Passenger Property Loss    Checked Baggage    Jewelry      100.0    Approved                 $100.00
+        2    Property Damage            Checked Baggage    Luggage      250.5    Settled                  $120.25
+        3    Unknown                    Checked Baggage    Camera       300.0    Denied                     $0.00
+        4    Passenger Property Loss    Unknown            Laptop       900.0    Approved                 $900.00
+        5    Property Damage            Checked Baggage    Suitcase      80.0    Settled                   $40.00
+        6    Passenger Property Loss    Checkpoint         Phone        400.0    Approved                 $400.00
+        7    Property Damage            Checked Baggage    Guitar       500.0    Denied                     $0.00
+        8    Passenger Property Loss    Checked Baggage    Watch        650.0    Settled                  $325.00
+        9    Property Damage            Checkpoint         Tablet       350.0    Approved                 $350.00
+       10    Passenger Property Loss    Checked Baggage    Clothing     120.0    Settled                   $60.00
+       11    Property Damage            Checked Baggage    Bag           95.0    Approved                  $95.00
+       12    Passenger Property Loss    Unknown            Perfume       60.0    Denied                     $0.00
+       13    Property Damage            Checked Baggage    Stroller     200.0    Settled                  $100.00
+       14    Passenger Property Loss    Checkpoint         Ring        1200.0    Approved               $1,200.00
+       15    Property Damage            Checked Baggage    Skis         450.0    Settled                  $225.00
+       16    Passenger Property Loss    Checked Baggage    Shoes         70.0    Denied                     $0.00
+
+
+      Obs    Disposition        StateName        State    Date_issues
+
+        1    Approve in Full    California        CA
+        2    Settle             New York          NY
+        3    Deny               Illinois          IL
+        4    Approve in Full    Georgia           GA
+        5    Unknown            Texas             TX
+        6    Approve in Full    Washington        WA
+        7    Deny               Colorado          CO      Need_review
+        8    Settle             Florida           FL
+        9    Approve in Full    Massachusetts     MA
+       10    Settle             California        CA
+       11    Approve in Full    California        CA
+       12    Deny               Arizona           AZ
+       13    Settle             New York          NY
+       14    Approve in Full    Illinois          IL
+       15    Settle             Washington        WA
+       16    Deny               Colorado          CO
+
+                                                 Date Issues in the Data            06:01 Monday, December 7, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                Date_issues    Frequency
+                                                ------------------------
+                                                Need_review           1
+
+                                                 Frequency Missing = 15
+                                             freq table by Incident_Date            06:01 Monday, December 7, 2026     4
+
+                                                   The FREQ Procedure
+
+                                               Incident_Date    Frequency
+                                               --------------------------
+                                               January                 1
+                                               February                2
+                                               May                     1
+                                               July                    2
+                                               August                  1
+                                               October                 2
+                                               December                2
+                                               March                   1
+                                               April                   2
+                                               June                    2
+                                                visulize Claims by Year             06:01 Monday, December 7, 2026     5
+
+                                                   The FREQ Procedure
+
+                                               Incident_Date    Frequency
+                                               --------------------------
+                                                        2002           1
+                                                        2003           1
+                                                        2004           1
+                                                        2005           1
+                                                        2006           1
+                                                        2007           1
+                                                        2008           1
+                                                        2009           1
+                                                        2010           2
+                                                        2012           1
+                                                        2013           1
+                                                        2014           1
+                                                        2015           1
+                                                        2016           1
+                                                        2017           1
+                                             freq table by Date_Received            06:01 Monday, December 7, 2026     6
+
+                                                   The FREQ Procedure
+
+                                               Date_Received    Frequency
+                                               --------------------------
+                                               January                 2
+                                               March                   2
+                                               June                    2
+                                               July                    2
+                                               August                  1
+                                               September               1
+                                               October                 1
+                                               November                1
+                                               December                1
+                                               February                1
+                                               April                   1
+                                               May                     1
+                                             freq table by Date_Received            06:01 Monday, December 7, 2026     7
+
+                                                   The FREQ Procedure
+
+                                               Date_Received    Frequency
+                                               --------------------------
+                                                        2002           1
+                                                        2003           1
+                                                        2004           1
+                                                        2005           1
+                                                        2006           1
+                                                        2007           1
+                                                        2008           1
+                                                        2009           1
+                                                        2010           1
+                                                        2011           1
+                                                        2012           1
+                                                        2013           1
+                                                        2014           1
+                                                        2015           1
+                                                        2016           1
+                                                        2017           1
+                                               freq table by Claim_Type             06:01 Monday, December 7, 2026     8
+
+                                                   The FREQ Procedure
+
+                                          Claim_Type                 Frequency
+                                          ------------------------------------
+                                          Passenger Property Loss           8
+                                          Property Damage                   7
+                                          Unknown                           1
+                                               freq table by Claim_Site             06:01 Monday, December 7, 2026     9
+
+                                                   The FREQ Procedure
+
+                                              Claim_Site         Frequency
+                                              ----------------------------
+                                              Checked Baggage          11
+                                              Checkpoint                3
+                                              Unknown                   2
+                                               freq table by Disposition            06:01 Monday, December 7, 2026    10
+
+                                                   The FREQ Procedure
+
+                                              Disposition        Frequency
+                                              ----------------------------
+                                              Approve in Full           6
+                                              Deny                      4
+                                              Settle                    5
+                                              Unknown                   1
+                                               mean table by Close_Amount           06:01 Monday, December 7, 2026    11
+
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : Close_Amount
+
+                                      Mean         Minimum         Maximum             Sum
+                              ------------------------------------------------------------
+                               244.7031250       0.0000000    1200.0000000    3915.2500000
+                              ------------------------------------------------------------
+
+                                               freq table by Airport_Name           06:01 Monday, December 7, 2026    12
+
+                                                   The FREQ Procedure
+
+                                     Airport_Name                         Frequency
+                                     ----------------------------------------------
+                                     Chicago OHare International                 2
+                                     Dallas Fort Worth                           1
+                                     Denver International                        2
+                                     Hartsfield-Jackson Atlanta                  1
+                                     John F Kennedy International                2
+                                     Logan International                         1
+                                     Los Angeles International Airport           2
+                                     Miami International                         1
+                                     Phoenix Sky Harbor                          1
+                                     San Francisco International                 1
+                                     Seattle Tacoma                              2
+                                                freq table by Claim_Type            06:01 Monday, December 7, 2026    13
+
+                                                   The FREQ Procedure
+
+                                          Claim_Type                 Frequency
+                                          ------------------------------------
+                                          Passenger Property Loss           8
+                                          Property Damage                   7
+                                          Unknown                           1
+                                                freq table by Claim_Site            06:01 Monday, December 7, 2026    14
+
+                                                   The FREQ Procedure
+
+                                              Claim_Site         Frequency
+                                              ----------------------------
+                                              Checked Baggage          11
+                                              Checkpoint                3
+                                              Unknown                   2
+                                                   The Jenner System                06:01 Monday, December 7, 2026    15
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.CLAIMS_CLEAR      Observations          16
+                         Member Type          DATA                   Variables             16
+                         Engine               PARQUET                Indexes               0
+                         Created              12/07/2026 06:01:19    Deleted Observations  0
+                         Last Modified        12/07/2026 06:01:19    Compressed            NO
+                         Protection                                  Sorted                YES
+                         Data Set Type
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                               Engine/Host Dependent Information
+
+Filename           /tmp/work/r_2f0dc387c91d45509e37b04766455e77/work/83d09be5-4874-480f-8b9a-19227718829f/claims_clear.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867337
+Access Permission  rw-r--r--
+File Size (bytes)  15370
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                              #    Variable         Type    Len    Format        Informat
+
+                              6    Airline_Name     Char      9    $9.           $9.
+                              4    Airport_Code     Char      3    $3.           $3.
+                              5    Airport_Name     Char     33    $33.          $33.
+                             10    Claim_Amount     Num       8                  BEST32.
+                              1    Claim_Number     Num       8                  BEST32.
+                              8    Claim_Site       Char     15    $15.          $15.
+                              7    Claim_Type       Char     23    $23.          $23.
+                             12    Close_Amount     Num       8    DOLLAR20.2    BEST32.
+                             16    Date_issues      Char     11
+                              2    Date_Received    Num       8    DATE9.        YYMMDD10.
+                             13    Disposition      Char     15    $15.          $15.
+                              3    Incident_Date    Num       8    DATE9.        YYMMDD10.
+                              9    Item             Char      8    $8.           $8.
+                             15    State            Char      2    $2.           $2.
+                             14    StateName        Char     13    $13.          $13.
+                             11    Status           Char      8    $8.           $8.
+
+
+                                                    Sort Information
+
+                                         Sortedby                Incident_Date
+                                         Validated               YES
+                                         Character Set           ASCII
+
